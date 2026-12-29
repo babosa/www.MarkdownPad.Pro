@@ -1,16 +1,28 @@
-# MarkdownPad.Pro
+<div align="center">
 
-**Official website:** [https://MarkdownPad.pro](https://MarkdownPad.pro)
+<h1 align="center">MarkdownPad.Pro</h1>
 
-A cross-platform desktop Markdown tool built around three conversions: **Markdown to Image**, **Markdown to PDF**, and **Markdown to HTML**. Write Markdown and raw HTML side by side, preview with the exact renderer used for export, pick one of six theme styles, and ship a single self-contained file.
+<h3 align="center">Markdown to Image, PDF, and HTML</h3>
 
-> MarkdownPad.Pro is an independent product. It is not affiliated with MarkdownPad or its paid edition "MarkdownPad Pro". [https://MarkdownPad.pro](https://MarkdownPad.pro) is the only official website.
+<p align="center">One document, three deliverables. Write Markdown and raw HTML side by side, preview with the exact renderer used for export, and ship a single self-contained file.</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-1f6feb?style=flat-square" alt="Platforms">
+  <img src="https://img.shields.io/badge/output-Image%20%7C%20PDF%20%7C%20HTML-d64a2a?style=flat-square" alt="Outputs">
+  <img src="https://img.shields.io/badge/themes-6%20styles-3498db?style=flat-square" alt="Themes">
+  <img src="https://img.shields.io/badge/trial-15%20days%20free-2da44e?style=flat-square" alt="Trial">
+</p>
+![Outputs](https://img.shields.io/badge/output-Image%20%7C%20PDF%20%7C%20HTML-d64a2a?style=flat-square)
+![Themes](https://img.shields.io/badge/themes-6%20styles-3498db?style=flat-square)
+![Trial](https://img.shields.io/badge/trial-15%20days%20free-2da44e?style=flat-square)
+
+</div>
 
 ---
 
-## Table of Contents
+## Contents
 
-- [Why MarkdownPad.Pro](#why-markdownpadpro)
+- [Overview](#overview)
 - [Core Capabilities](#core-capabilities)
   - [Three Output Formats](#three-output-formats)
   - [Markdown + HTML Syntax](#markdown--html-syntax)
@@ -26,21 +38,32 @@ A cross-platform desktop Markdown tool built around three conversions: **Markdow
   - [Run Locally](#run-locally)
   - [Implementation Notes](#implementation-notes)
   - [Contributing](#contributing)
-- [Links](#links)
+- [Official Website](#official-website)
 
 ---
 
-## Why MarkdownPad.Pro
+## Overview
 
 Finishing a document is rarely the hard part — handing it off is. A raw `.md` file usually cannot be opened by the recipient, and a plain screenshot loses the table of contents, links, code highlighting, and typography.
 
-MarkdownPad.Pro solves that hand-off with one document and three deliverables:
+MarkdownPad.Pro is a cross-platform desktop Markdown tool built around that hand-off:
 
-- **A long image** for social networks and feeds, where readers scroll through the whole post in place.
-- **A PDF** for archiving, sharing, and signing, with CJK fonts and working TOC bookmarks.
-- **A single offline HTML file** with styles, images, math, and diagrams inlined — double-click it on any computer, with or without a network, and it looks the same.
+| Deliverable | Use case |
+| --- | --- |
+| **Long image** | Post directly to social networks and feeds; readers scroll through the whole document in place |
+| **PDF** | Archive, share, and sign with CJK fonts, TOC bookmarks, and sensible pagination |
+| **Single-file HTML** | Double-click offline on any computer with styles, images, math, and diagrams inlined |
 
-Preview and export share one rendering pipeline (`parse → sanitize → enhance`), so what you see in the preview is what lands in the exported file.
+Preview and export share one rendering pipeline, so what you see in the preview is what lands in the exported file.
+
+```mermaid
+flowchart LR
+  A["Markdown + HTML"] --> B["Parse"]
+  B --> C["Sanitize"]
+  C --> D["Enhance"]
+  D --> E["Live Preview"]
+  D --> F["Image / PDF / HTML"]
+```
 
 ---
 
@@ -58,12 +81,20 @@ Preview and export share one rendering pipeline (`parse → sanitize → enhance
 
 ### Markdown + HTML Syntax
 
-Markdown and HTML can be mixed freely in the same document with no toggle:
+Markdown and HTML can be mixed freely in the same document with no toggle.
 
-- **Markdown:** headings, lists, tables, task lists, blockquotes, fenced code blocks, footnotes, math (`$...$` and `$$...$$`), Mermaid diagrams, callouts (`> [!TIP]`), admonition containers (`::: tip`), highlights (`==...==`), superscript/subscript, and emoji shortcodes.
-- **Raw HTML:** both block-level and inline tags work — `<div>`, `<details>`, `<summary>`, `<table>`, `<figure>`, `<span style>`, `<mark>`, `<kbd>`, and more — previewed and exported alongside Markdown.
-- **Sanitization:** dangerous tags (`<script>`, `<style>`, `<iframe>`, `<object>`, `<embed>`, `<form>`, `<button>`, `<audio>`, `<video>`, `<link>`, `<meta>`, and others), event handlers, `javascript:` URLs, and `position: fixed` styles are removed before rendering.
-- **Image resolution:** raw `<img>` and Markdown images accept local relative paths and `data:image/...;base64` URLs. Images that cannot be resolved (including remote URLs) render as an "Unavailable image" placeholder instead of breaking the layout.
+| Markdown | Raw HTML |
+| --- | --- |
+| Headings, lists, tables, task lists, blockquotes, fenced code blocks, footnotes, math (`$...$` and `$$...$$`), Mermaid diagrams, callouts (`> [!TIP]`), containers (`::: tip`), highlights (`==...==`), superscript/subscript, emoji shortcodes | Block-level and inline tags such as `<div>`, `<details>`, `<summary>`, `<table>`, `<figure>`, `<span style>`, `<mark>`, `<kbd>` — previewed and exported alongside Markdown |
+
+<details>
+<summary>Sanitization & image resolution</summary>
+
+- **Removed before rendering:** `<script>`, `<style>`, `<iframe>`, `<object>`, `<embed>`, `<form>`, `<button>`, `<textarea>`, `<select>`, `<template>`, `<link>`, `<meta>`, `<base>`, `<audio>`, `<video>` and similar risky tags; event-handler attributes; `javascript:` URLs; and `position: fixed` in inline styles.
+- **Allowed attributes:** `class`, `id`, `title`, `align`, `width`, `height`, `open`, `colspan`, `rowspan`, `start`, `style`, `href`, `target`, `rel`, `alt`, `src`, `type`, `value`, `disabled`, `checked`, `summary`, plus `data-*` and `aria-*`.
+- **Images:** raw `<img>` and Markdown images accept local relative paths and `data:image/...;base64` URLs. Images that cannot be resolved (including remote URLs) render as an "Unavailable image" placeholder instead of breaking the layout.
+
+</details>
 
 ### Six Theme Styles
 
@@ -80,39 +111,61 @@ Five distinct card themes plus a plain semantic option. Preview and export use t
 
 ### Typography & Canvas Controls
 
-- Font family: default / sans-serif / serif / monospace
-- Font size: 13–20px
-- Line height: 1.4–2.1
-- Corner radius: 0–24px
-- Canvas width: 360–1600px (default 800px)
-- Background: follow theme / solid / gradient / texture
-- Optional page number
-- One-click reset; radius and page number are automatically disabled under **No theme**
+| Control | Range / options |
+| --- | --- |
+| Font family | Default / sans-serif / serif / monospace |
+| Font size | 13–20px |
+| Line height | 1.4–2.1 |
+| Corner radius | 0–24px (disabled under No theme) |
+| Canvas width | 360–1600px (default 800px) |
+| Background | Follow theme / solid / gradient / texture |
+| Page number | Optional (disabled under No theme) |
+
+One-click reset is available from the panel footer, along with direct image export.
 
 ### Editor
 
-- **Three views:** editor-only, split, and preview-only, with a draggable splitter (double-click to reset)
-- **Outline:** generated live from headings, click to jump, collapsible
-- **Find & replace:** match case, whole word, regular expressions, replace one or all, live match count
-- **Tabs:** manage multiple documents with unsaved indicators; drag and drop `.md` or text files to open
-- **Syntax highlighting & line numbers:** colour-coded headings, lists, code, math, highlights and links; line numbers toggleable
-- **Auto-save:** drafts written every 10, 30 or 60 seconds, recoverable after an unexpected exit
-- **Shortcut cheat sheet:** built-in panel listing save, find, export, print, tab switching and more
-- **Status bar:** cursor position, character count, save state, encoding, line endings, current theme, recent files, and one-click access to theme and syntax panels
+| Feature | Details |
+| --- | --- |
+| Three views | Editor-only, split, preview-only; draggable splitter, double-click to reset |
+| Outline | Generated live from headings, click to jump, collapsible |
+| Find & replace | Match case, whole word, regular expressions; replace one or all, live match count |
+| Tabs | Multiple documents with unsaved indicators; drag and drop `.md` or text files to open |
+| Syntax & line numbers | Colour-coded headings, lists, code, math, highlights and links; line numbers toggleable |
+| Auto-save | Drafts written every 10, 30 or 60 seconds, recoverable after an unexpected exit |
+| Shortcut cheat sheet | Built-in panel listing save, find, export, print, tab switching and more |
+| Status bar | Cursor position, character count, save state, encoding, line endings, current theme, recent files, theme and syntax panels |
 
 ### Preview & Export Workflow
 
-- **Live preview:** shares the exact renderer with export; refreshes immediately on theme or option changes
-- **Browser preview (`F5`):** floating preview window that can be dragged aside while you type; live sync on by default, manual refresh when disabled; one-click open in the system browser
-- **Sync scrolling:** proportional editor/preview scroll linking, toggleable
-- **Dedicated full-screen export page:** options on the left, browser preview on the right, one export button at the bottom
-- **Four presets:**
-  - *Default* — full page + embedded images
-  - *Client delivery* — with TOC + author + minified output
-  - *Embed in site* — body snippet only
-  - *Print archive* — PDF
-- **One-click toolbar export:** dropdown to save directly as PNG / JPEG / SVG, copy PNG to clipboard, open image export settings, or save as PDF
-- **Export done screen:** shows the file path and output details, with one-click open in browser, copy path, keep editing, or return to settings
+1. **Live preview** — shares the exact renderer with export; refreshes immediately on theme or option changes.
+2. **Browser preview (`F5`)** — floating window draggable aside while you type; live sync on by default, manual refresh when disabled; one-click open in the system browser.
+3. **Sync scrolling** — proportional editor/preview scroll linking, toggleable.
+4. **Dedicated full-screen export page** — options on the left, browser preview on the right, one export button at the bottom.
+5. **One-click toolbar export** — dropdown to save directly as PNG / JPEG / SVG, copy PNG to clipboard, open image export settings, or save as PDF.
+6. **Export done screen** — file path and output details, with one-click open in browser, copy path, keep editing, or return to settings.
+
+<details>
+<summary>Export presets & options</summary>
+
+**Four presets:**
+
+- **Default** — full page + embedded images
+- **Client delivery** — with TOC + author + minified output
+- **Embed in site** — body snippet only
+- **Print archive** — PDF
+
+**Options (all reflected live in the preview):**
+
+- Theme style — card style and font from the theme panel; pick No theme or uncheck for semantic body only
+- Embed images — local images become Base64; still available under No theme
+- Generate TOC — built from heading levels, clickable anchors
+- Show metadata — author and date at the top of the document
+- Minify output — strip extra whitespace and comments
+- Page title & author — override document metadata
+- Built-in security policy — exported files ship with a CSP that blocks external scripts and form submission by default
+
+</details>
 
 ### Pre-export Checks
 
@@ -130,15 +183,18 @@ Images and diagrams are validated locally — remote images are never downloaded
 
 - **Interface languages:** English and Simplified Chinese.
 - The website and application default to the browser/system language and remember an explicit user choice.
+- Keyboard shortcuts follow platform conventions.
 
 ---
 
 ## Trial & Licensing
 
-- **15-day full-feature trial:** every feature, all six themes, and all three output formats; no account required, no nag screens, no payment method required.
-- **After the trial ends:** existing documents can still be opened, viewed, and exported, with no blocking dialogs and no watermarks.
-- **Lifetime license:** $14.99 one-time purchase, 1 user / 3 devices (deactivate to move to a new machine), commercial use included, free lifetime upgrades including major versions, stable and beta update channels, and a 30-day no-questions refund.
-- Platform-native keyboard shortcuts; no new shortcut scheme to learn.
+| | Full-feature trial | Lifetime license |
+| --- | --- | --- |
+| **Price** | Free for 15 days | $14.99 one-time purchase |
+| **Account** | No account or payment method required | 1 user, 3 devices (deactivate to move) |
+| **Features** | Every feature, all six themes, all three formats | Same, plus commercial use and free lifetime upgrades |
+| **Conditions** | No nag screens; after expiry existing documents can still be opened, viewed and exported | Stable / beta update channels; 30-day no-questions refund |
 
 ---
 
@@ -154,6 +210,7 @@ This repository holds the **static marketing website** for MarkdownPad.Pro. It i
 │                           #   interactive export demo, pricing and FAQ
 ├── features.html           # Full feature map: editor, preview & themes, export
 ├── download.html           # Platform downloads, trial and lifetime license
+├── README.md               # This document
 ├── .gitignore              # Excludes .workbuddy/
 └── assets/
     ├── css/
@@ -182,7 +239,7 @@ or:
 npx serve .
 ```
 
-Then open `http://localhost:8000`. Opening `index.html` directly via `file://` also works, though a local server is recommended so that relative asset paths behave identically to production.
+Then open `http://localhost:8000`. Opening `index.html` directly via `file://` also works, though a local server is recommended so relative asset paths behave identically to production.
 
 ### Implementation Notes
 
@@ -204,12 +261,16 @@ Then open `http://localhost:8000`. Opening `index.html` directly via `file://` a
 
 ---
 
-## Links
+<div align="center">
 
-- **Official website:** [https://MarkdownPad.pro](https://MarkdownPad.pro)
-- **Home:** [https://MarkdownPad.pro/index.html](https://MarkdownPad.pro/index.html)
-- **Features:** [https://MarkdownPad.pro/features.html](https://MarkdownPad.pro/features.html)
-- **Download:** [https://MarkdownPad.pro/download.html](https://MarkdownPad.pro/download.html)
-- **Source repository:** [https://github.com/babosa/www.MarkdownPad.Pro](https://github.com/babosa/www.MarkdownPad.Pro)
+<h2 id="official-website" align="center">Official Website</h2>
 
-© 2026 MarkdownPad.Pro
+<p align="center"><strong><a href="https://MarkdownPad.pro">https://MarkdownPad.pro</a></strong></p>
+
+<p align="center"><a href="https://MarkdownPad.pro/index.html">Home</a> · <a href="https://MarkdownPad.pro/features.html">Features</a> · <a href="https://MarkdownPad.pro/download.html">Download</a> · <a href="https://github.com/babosa/www.MarkdownPad.Pro">Source repository</a></p>
+
+<p align="center"><em>MarkdownPad.Pro is an independent product and is not affiliated with MarkdownPad or its paid edition "MarkdownPad Pro". https://MarkdownPad.pro is the only official website.</em></p>
+
+<p align="center">© 2026 MarkdownPad.Pro</p>
+
+</div>
