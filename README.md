@@ -10,11 +10,8 @@
   <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-1f6feb?style=flat-square" alt="Platforms">
   <img src="https://img.shields.io/badge/output-Image%20%7C%20PDF%20%7C%20HTML-d64a2a?style=flat-square" alt="Outputs">
   <img src="https://img.shields.io/badge/themes-6%20styles-3498db?style=flat-square" alt="Themes">
-  <img src="https://img.shields.io/badge/trial-15%20days%20free-2da44e?style=flat-square" alt="Trial">
+  <img src="https://img.shields.io/badge/languages-English%20%7C%20Simplified%20Chinese-2da44e?style=flat-square" alt="Languages">
 </p>
-![Outputs](https://img.shields.io/badge/output-Image%20%7C%20PDF%20%7C%20HTML-d64a2a?style=flat-square)
-![Themes](https://img.shields.io/badge/themes-6%20styles-3498db?style=flat-square)
-![Trial](https://img.shields.io/badge/trial-15%20days%20free-2da44e?style=flat-square)
 
 </div>
 
@@ -32,12 +29,6 @@
   - [Preview & Export Workflow](#preview--export-workflow)
   - [Pre-export Checks](#pre-export-checks)
 - [Platforms & Languages](#platforms--languages)
-- [Trial & Licensing](#trial--licensing)
-- [About This Repository](#about-this-repository)
-  - [Repository Structure](#repository-structure)
-  - [Run Locally](#run-locally)
-  - [Implementation Notes](#implementation-notes)
-  - [Contributing](#contributing)
 - [Official Website](#official-website)
 
 ---
@@ -182,82 +173,8 @@ Images and diagrams are validated locally — remote images are never downloaded
 | Linux | x86_64, AppImage |
 
 - **Interface languages:** English and Simplified Chinese.
-- The website and application default to the browser/system language and remember an explicit user choice.
+- Default to the browser/system language, with an explicit user choice remembered.
 - Keyboard shortcuts follow platform conventions.
-
----
-
-## Trial & Licensing
-
-| | Full-feature trial | Lifetime license |
-| --- | --- | --- |
-| **Price** | Free for 15 days | $14.99 one-time purchase |
-| **Account** | No account or payment method required | 1 user, 3 devices (deactivate to move) |
-| **Features** | Every feature, all six themes, all three formats | Same, plus commercial use and free lifetime upgrades |
-| **Conditions** | No nag screens; after expiry existing documents can still be opened, viewed and exported | Stable / beta update channels; 30-day no-questions refund |
-
----
-
-## About This Repository
-
-This repository holds the **static marketing website** for MarkdownPad.Pro. It is plain HTML, CSS, and vanilla JavaScript — no build step, no package manager, no external runtime dependencies, and no network requests. All icons are inline SVG, and the demos are native DOM animations with a `prefers-reduced-motion` static fallback.
-
-### Repository Structure
-
-```text
-.
-├── index.html              # Home: animated hero demo, conversion pipeline, theme gallery,
-│                           #   interactive export demo, pricing and FAQ
-├── features.html           # Full feature map: editor, preview & themes, export
-├── download.html           # Platform downloads, trial and lifetime license
-├── README.md               # This document
-├── .gitignore              # Excludes .workbuddy/
-└── assets/
-    ├── css/
-    │   ├── site.css        # Site layout, responsive design, hero demo window, bilingual rules
-    │   ├── cards.css       # The five card themes, typography, raw HTML and task-list styles
-    │   ├── doc.css         # Document / article typography for plain semantic output
-    │   └── article.css     # Plain "No theme" article styles
-    └── js/
-        ├── data.js         # Theme definitions, English/Chinese demo documents
-        ├── md.js           # Markdown + HTML parser, sanitizer, renderer (MD namespace)
-        └── site.js         # Language switcher, hero animation, theme gallery,
-                            #   interactive export demo, download feedback
-```
-
-### Run Locally
-
-Any static file server works. From the repository root:
-
-```bash
-python -m http.server 8000
-```
-
-or:
-
-```bash
-npx serve .
-```
-
-Then open `http://localhost:8000`. Opening `index.html` directly via `file://` also works, though a local server is recommended so relative asset paths behave identically to production.
-
-### Implementation Notes
-
-- **Bilingual by default:** every page sets `document.documentElement.lang` before CSS loads using `localStorage['mdp.lang.v2']` if present, otherwise `navigator.languages` / `navigator.language` (falling back to English). The language selector remembers an explicit choice across pages and sessions.
-- **One renderer for preview and export:** `assets/js/md.js` exposes `MD.render`, `MD.sanitize`, and helpers used by the hero demo, theme gallery, and export demo in `assets/js/site.js`.
-- **Theme source of truth:** `SITE_DATA.THEMES` in `assets/js/data.js` defines the six theme styles; `assets/css/cards.css` provides the five card theme stylesheets.
-- **Hero demo:** native DOM animation driven by an `IntersectionObserver` and an async sequence with cancellation tokens, no video or external media. Pointer, ripple, and theme-popup coordinates are converted back to local window pixels from the scaled `--hs` container.
-- **Interactive export demo:** format switching (HTML / PDF / Image), theme selection, embed-images toggle, compression, pixel-size readout, and live file-size estimate all update the preview immediately.
-- **Download and purchase links:** the current site build uses placeholder download/purchase actions; wire them to real installer URLs and checkout links before production release.
-- **Excluded from Git:** `.workbuddy/` is listed in `.gitignore` and is never committed.
-
-### Contributing
-
-- Keep the site dependency-free and build-free.
-- Keep English and Simplified Chinese copy in sync (`data-lang="zh"` / `data-lang="en"` spans, plus `DICT` in `assets/js/site.js`).
-- Product facts must match the actual desktop application; do not invent features or capabilities.
-- **All Git commit messages must be written in English.**
-- Commits are made locally; do not push unless explicitly asked.
 
 ---
 
@@ -267,7 +184,7 @@ Then open `http://localhost:8000`. Opening `index.html` directly via `file://` a
 
 <p align="center"><strong><a href="https://MarkdownPad.pro">https://MarkdownPad.pro</a></strong></p>
 
-<p align="center"><a href="https://MarkdownPad.pro/index.html">Home</a> · <a href="https://MarkdownPad.pro/features.html">Features</a> · <a href="https://MarkdownPad.pro/download.html">Download</a> · <a href="https://github.com/babosa/www.MarkdownPad.Pro">Source repository</a></p>
+<p align="center"><a href="https://MarkdownPad.pro/index.html">Home</a> · <a href="https://MarkdownPad.pro/features.html">Features</a> · <a href="https://MarkdownPad.pro/download.html">Download</a></p>
 
 <p align="center"><em>MarkdownPad.Pro is an independent product and is not affiliated with MarkdownPad or its paid edition "MarkdownPad Pro". https://MarkdownPad.pro is the only official website.</em></p>
 
