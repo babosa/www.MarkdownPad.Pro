@@ -1094,12 +1094,22 @@
   }
 
   /* ---------------- 下载按钮 ---------------- */
+  var DOWNLOAD_URLS = {
+    windows: 'https://easy-1256405210.cos.ap-nanjing.myqcloud.com/easydarwin/MarkdownPad.Pro/MarkdownPad.Pro_0.5.0_x64-setup.exe'
+  };
+
   function initDownload() {
     $$('[data-dl]').forEach(function (el) {
       el.addEventListener('click', function (e) {
-        e.preventDefault();
         var os = this.dataset.dl;
-        var names = { windows: 'MarkdownPadPro-Setup-0.5.0.exe', macos: 'MarkdownPadPro-0.5.0-universal.dmg', linux: 'MarkdownPadPro-0.5.0-x86_64.AppImage' };
+        var url = DOWNLOAD_URLS[os];
+        if (url) {
+          toast(LANG === 'en' ? 'Starting download…' : '正在开始下载…');
+          if (this.tagName !== 'A' || this.getAttribute('href') !== url) window.open(url, '_blank', 'noopener');
+          return;
+        }
+        e.preventDefault();
+        var names = { macos: 'MarkdownPadPro-0.5.0-universal.dmg', linux: 'MarkdownPadPro-0.5.0-x86_64.AppImage' };
         toast(LANG === 'en'
           ? 'Download would start: ' + (names[os] || os)
           : '即将开始下载：' + (names[os] || os));
