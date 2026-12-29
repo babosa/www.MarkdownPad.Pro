@@ -1,0 +1,221 @@
+/* ============ semantic article body (used when "Theme style" is off) ============ */
+.article {
+  --ink: #24292f;
+  --quiet: #606b77;
+  --rule: #d9dfe6;
+  --paper: white;
+  --link: #1564bb;
+  --tint: #f3f5f8;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    var(--size, 16px)/var(--leading, 1.75) -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: clamp(20px, 4vw, 52px) max(6%, (100% - var(--width, 820px))/2);
+  text-align: left;
+  color-scheme: light;
+}
+.article section {
+  display: flow-root;
+  margin: 0 0 1em;
+}
+.article section > :first-child {
+  margin-top: 0;
+}
+.article section > :last-child {
+  margin-bottom: 0;
+}
+.article h1,
+.article h2,
+.article h3,
+.article h4,
+.article h5,
+.article h6 {
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  scroll-margin-top: 20px;
+  margin: 1.3em 0 0.55em;
+}
+.article h1 {
+  font-size: 2em;
+}
+.article h2 {
+  font-size: 1.48em;
+}
+.article h3 {
+  font-size: 1.22em;
+}
+.article[data-theme="GitHub"] :is(h1, h2) {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.35em;
+}
+.article p {
+  margin: 0.6em 0;
+}
+.article a {
+  color: var(--link);
+  text-decoration: none;
+}
+.article a:hover {
+  text-decoration: underline;
+}
+.article hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+}
+.article ul,
+.article ol {
+  padding-left: 1.6em;
+}
+.article li + li {
+  margin-top: 0.28em;
+}
+.article .task-list-item {
+  list-style: none;
+}
+.article .task-list-item input {
+  margin-left: -1.4em;
+  accent-color: var(--link);
+}
+.article blockquote,
+.article .callout {
+  margin: 0.6em 0;
+  padding: 0.35em 1em;
+  color: var(--quiet);
+  border-left: 4px solid var(--rule);
+}
+.article .callout {
+  border-color: var(--link);
+  background: var(--tint);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink);
+  padding: 0.85em 1.1em;
+}
+.article .callout strong {
+  color: var(--link);
+}
+.article :is(.danger, .warning, .caution) {
+  border-color: #db8243;
+}
+.article table {
+  display: block;
+  overflow: auto;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.article th,
+.article td {
+  border: 1px solid var(--rule);
+  padding: 0.43em 0.8em;
+  text-align: left;
+}
+.article th,
+.article tr:nth-child(even) {
+  background: var(--tint);
+}
+.article code,
+.article kbd {
+  font:
+    0.88em/1.65 Consolas,
+    "SFMono-Regular",
+    monospace;
+  background: var(--tint);
+  padding: 0.16em 0.36em;
+  border-radius: 4px;
+}
+.article kbd {
+  border: 1px solid var(--rule);
+  box-shadow: 0 1px 0 var(--rule);
+}
+.article pre {
+  border-radius: 8px;
+  padding: 1em 1.2em;
+  overflow: auto;
+  background: #202731;
+  color: #e8eff8;
+}
+.article pre code {
+  padding: 0;
+  background: none;
+}
+.article img,
+.article svg {
+  max-width: 100%;
+}
+.article img {
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.article .caption {
+  display: block;
+  color: var(--quiet);
+  text-align: center;
+}
+.article .meta,
+.article .contents {
+  color: var(--quiet);
+  font-size: 0.9em;
+  margin: 0 0 1.6em;
+}
+.article .contents {
+  background: var(--tint);
+  border-radius: 8px;
+  padding: 1em 1.4em;
+}
+.article .contents a {
+  display: block;
+}
+.article mark {
+  background: #ffec9c;
+  color: #393224;
+}
+.article .chart {
+  text-align: center;
+  overflow: auto;
+}
+.article .missing {
+  color: #cf542f;
+}
+.article .katex-display {
+  overflow: auto hidden;
+}
+.article dt {
+  font-weight: 600;
+}
+@media print {
+  .article {
+    --ink: black !important;
+    --paper: white !important;
+    --quiet: #444 !important;
+    --tint: #eee !important;
+    --link: #174271 !important;
+    padding: 0 !important;
+  }
+  .article :is(h1, h2, h3) {
+    break-after: avoid;
+  }
+  .article :is(pre, tr, blockquote, img, svg) {
+    break-inside: avoid;
+  }
+  .article pre {
+    white-space: pre-wrap;
+    print-color-adjust: exact;
+  }
+  .article table {
+    display: table;
+    max-width: 100%;
+  }
+  .article a {
+    text-decoration: none;
+  }
+  @page {
+    margin: 18mm;
+  }
+}

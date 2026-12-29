@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en" data-title-zh="MarkdownPad.Pro — Markdown 转图片（社交长图）/ 转 PDF / 转 HTML" data-title-en="MarkdownPad.Pro — Markdown to Image for Social Feeds, PDF &amp; HTML">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarkdownPad.Pro — Markdown to Image for Social Feeds, PDF &amp; HTML</title>
+<meta name="description" content="MarkdownPad.Pro converts Markdown to a long image for social distribution (PNG / JPEG / SVG, 1–3× pixel scale), a PDF, or a self-contained HTML file. One click turns a document into a feed-ready image for WeChat, RED, Weibo, X and LinkedIn — no link to tap, no editor to install. Supports both Markdown and HTML syntax.">
+<meta name="keywords" content="Markdown to image, Markdown to long image, Markdown image for social media, HTML in Markdown, Markdown with HTML tags, Markdown HTML mix, Markdown syntax, HTML syntax, Markdown to social post, Markdown to PDF, Markdown to HTML, Markdown to web page, Markdown export image, Markdown export PDF, Markdown export HTML, md to png, md to jpg, md to pdf, md to html, Markdown converter, Markdown editor, Markdown 转图片, Markdown 转长图, Markdown 长图 社交, Markdown 转图片 发朋友圈, Markdown 转图片 公众号, Markdown 转图片 小红书, Markdown 转 PDF, Markdown 转 HTML, Markdown 支持 HTML, Markdown HTML 混排, Markdown 语法, HTML 语法, MarkdownPad.Pro">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MarkdownPad.Pro">
+<meta property="og:title" content="MarkdownPad.Pro — Markdown to Image for Social Feeds, PDF &amp; HTML">
+<meta property="og:description" content="Turn Markdown into a long image ready for social feeds (PNG / JPEG / SVG, 1–3× pixel scale), a PDF, or one self-contained HTML file. One click, no link to tap.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MarkdownPad.Pro — Markdown to Image for Social Feeds, PDF &amp; HTML">
+<meta name="twitter:description" content="Turn Markdown into a long image for social feeds, a PDF or HTML in one click — offline, no plugins, no account.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MarkdownPad.Pro","applicationCategory":"OfficeApplication","operatingSystem":"Windows, macOS, Linux","inLanguage":"en","description":"A desktop tool that converts Markdown to a long image for social distribution (PNG / JPEG / SVG, 1–3× pixel scale), a PDF, or a self-contained HTML file. One click turns a document into a feed-ready image for WeChat, RED, Weibo, X and LinkedIn.","featureList":["Markdown to image for social distribution (PNG / JPEG / SVG long image)","Markdown + HTML syntax (raw HTML tags mixed into a document)","Markdown to PDF","Markdown to HTML (single file, opens offline)","Markdown to semantic body","Adjustable width 360–1600px (800px default) and 1–3× pixel scale","6 theme styles including No theme, with typography controls","Pre-export checks"],"offers":{"@type":"Offer","price":"14.99","priceCurrency":"USD","description":"一次性买断，终身免费升级，30 天无理由退款"}}
+</script>
+<meta name="theme-color" content="#f2f0ec">
+<script>
+/* 首屏语言（在样式生效前决定，避免闪屏）：用户主动选择过则沿用，否则跟随浏览器语言；与 assets/js/site.js 的 detectBrowserLang 保持一致 */
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('mdp.lang.v2'); } catch (e) {}
+  var lang = (saved === 'zh' || saved === 'en') ? saved : (function () {
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < list.length; i++) {
+      var s = String(list[i] || '').toLowerCase();
+      if (s.indexOf('zh') === 0) return 'zh';
+      if (s.indexOf('en') === 0) return 'en';
+    }
+    return 'en';
+  })();
+  window.__MDP_LANG__ = lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  var t = lang === 'zh' ? document.documentElement.dataset.titleZh : document.documentElement.dataset.titleEn;
+  if (t) document.title = t;
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d64a2a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Segoe UI,sans-serif' font-size='18' font-weight='800' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/doc.css">
+<link rel="stylesheet" href="assets/css/cards.css">
+<link rel="stylesheet" href="assets/css/article.css">
+</head>
+<body>
+
+<!-- ============ 导航 ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./" aria-label="MarkdownPad.Pro 首页">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">MarkdownPad<em>.Pro</em></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="./"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
+      <a href="index.html#convert"><span data-lang="zh">转换</span><span data-lang="en">Convert</span></a>
+  <a href="features.html"><span data-lang="zh">功能</span><span data-lang="en">Features</span></a>
+      <a href="download.html"><span data-lang="zh">下载</span><span data-lang="en">Download</span></a>
+      <a href="#pricing"><span data-lang="zh">授权</span><span data-lang="en">Pricing</span></a>
+    </nav>
+    <div class="nav-right">
+      <select class="langsel" id="langSel" aria-label="Language">
+        <option value="en" selected>English</option>
+        <option value="zh">简体中文</option>
+      </select>
+      <a class="btn btn-primary btn-sm" href="download.html">
+        <span data-icon="download" data-size="15"></span>
+        <span data-lang="zh">免费下载</span><span data-lang="en">Download</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="菜单" aria-expanded="false"><span data-icon="menu" data-size="18"></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 12px">
+    <span style="font-size:13px;color:var(--text-3)"><span data-lang="zh">界面语言</span><span data-lang="en">Language</span></span>
+    <select class="langsel" id="mobileMenuLang" data-langsel aria-label="Language">
+      <option value="en" selected>English</option>
+      <option value="zh">简体中文</option>
+    </select>
+  </div>
+  <a href="index.html#convert"><span data-lang="zh">转换</span><span data-lang="en">Convert</span></a>
+  <a href="./"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
+  <a href="features.html"><span data-lang="zh">功能</span><span data-lang="en">Features</span></a>
+  <a href="download.html"><span data-lang="zh">下载</span><span data-lang="en">Download</span></a>
+  <a href="#pricing"><span data-lang="zh">授权</span><span data-lang="en">Pricing</span></a>
+  <a class="btn btn-primary" href="download.html"><span data-icon="download" data-size="15"></span><span data-lang="zh">免费下载</span><span data-lang="en">Download</span></a>
+</div>
+
+<main>
+
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-banner">
+
+      <!-- 右侧：应用窗口操作演示（实时播放整段演示） -->
+      <div class="hero-bg" aria-hidden="true">
+        <div class="appwin" id="heroWin" role="group" aria-label="MarkdownPad.Pro 操作演示：输入 Markdown、实时预览、切换主题、导出长图 / Interactive demo: type Markdown, live preview, switch theme, export image">
+          <div class="appwin-bar">
+            <div class="appwin-dots"><i></i><i></i><i></i></div>
+            <div class="appwin-brand"><span class="brand-mark">M</span><span>MarkdownPad.Pro</span></div>
+            <div class="appwin-menus">
+              <span data-lang="zh">文件</span><span data-lang="en">File</span>
+              <span data-lang="zh">编辑</span><span data-lang="en">Edit</span>
+              <span data-lang="zh">视图</span><span data-lang="en">View</span>
+              <span data-lang="zh">工具</span><span data-lang="en">Tools</span>
+              <span data-lang="zh">帮助</span><span data-lang="en">Help</span>
+            </div>
+            <div class="appwin-tabs">
+              <span class="appwin-tab active"><span class="dot"></span><span data-lang="zh">导出指南.md</span><span data-lang="en">export-guide.md</span></span>
+              <span class="appwin-tab"><span data-lang="zh">发布说明.md</span><span data-lang="en">release-notes.md</span></span>
+            </div>
+            <div class="appwin-right">
+              <span class="pill" style="height:24px;font-size:11px"><i></i><span data-lang="zh">试用剩余 12 天</span><span data-lang="en">12 days left in trial</span></span>
+            </div>
+          </div>
+          <div class="appwin-toolbar">
+            <span class="appwin-tb" data-icon="filePlus" data-size="15"></span>
+            <span class="appwin-tb" data-icon="save" data-size="15"></span>
+            <span class="appwin-sep"></span>
+            <span class="appwin-tb" data-icon="bold" data-size="15"></span>
+            <span class="appwin-tb" data-icon="italic" data-size="15"></span>
+            <span class="appwin-tb" data-icon="link" data-size="15"></span>
+            <span class="appwin-tb" data-icon="image" data-size="15"></span>
+            <span class="appwin-tb" data-icon="code" data-size="15"></span>
+            <span class="appwin-tb" data-icon="table" data-size="15"></span>
+            <span class="appwin-tb" data-icon="task" data-size="15"></span>
+            <span class="appwin-spacer"></span>
+            <span class="appwin-tb" data-icon="search" data-size="15"></span>
+            <span class="appwin-tb on" data-icon="outline" data-size="15"></span>
+            <span class="appwin-sep"></span>
+            <span class="appwin-seg">
+              <span><span data-icon="edit" data-size="13"></span><span data-lang="zh">编辑</span><span data-lang="en">Edit</span></span>
+              <span class="active"><span data-icon="split" data-size="13"></span><span data-lang="zh">分栏</span><span data-lang="en">Split</span></span>
+              <span><span data-icon="eye" data-size="13"></span><span data-lang="zh">预览</span><span data-lang="en">Preview</span></span>
+            </span>
+            <span class="appwin-tb appwin-tb-text" id="heroThemeBtn" data-icon="palette" data-size="15"><span data-lang="zh">主题风格</span><span data-lang="en">Theme style</span></span>
+            <span class="appwin-export" id="heroExport"><span data-icon="export" data-size="13"></span><span data-lang="zh">导出</span><span data-lang="en">Export</span><span class="appwin-caret" data-icon="chevDown" data-size="12"></span></span>
+          </div>
+          <div class="appwin-body">
+            <aside class="appwin-outline" id="heroOutline" aria-hidden="true"></aside>
+            <div class="appwin-editor"><pre id="heroSrcPre" aria-hidden="true"></pre></div>
+            <div class="appwin-splitter"><span class="grip"></span></div>
+            <div class="appwin-preview">
+              <div class="demo-ph" aria-hidden="true">
+                <span data-icon="eye" data-size="20"></span>
+                <span><span data-lang="zh">实时预览</span><span data-lang="en">Live preview</span></span>
+              </div>
+              <div class="hero-pv" id="heroPreview"></div>
+            </div>
+
+            <!-- 导出浮层（演示用） -->
+            <div class="demo-export" id="demoExport" aria-hidden="true">
+              <div class="de-mask"></div>
+              <div class="de-box">
+                <div class="de-pane de-main">
+                  <div class="de-head">
+                    <b><span data-lang="zh">导出</span><span data-lang="en">Export</span></b>
+                    <span><span data-lang="zh">一份文档，三种成品</span><span data-lang="en">One document, three outputs</span></span>
+                  </div>
+                  <div class="de-fmts">
+                    <div class="de-fmt on" data-fmt="image">
+                      <span class="de-ico" data-icon="image" data-size="16"></span>
+                      <b><span data-lang="zh">图片</span><span data-lang="en">Image</span></b>
+                      <span><span data-lang="zh">长图 PNG</span><span data-lang="en">Long PNG</span></span>
+                    </div>
+                    <div class="de-fmt" data-fmt="pdf">
+                      <span class="de-ico" data-icon="printer" data-size="16"></span>
+                      <b><span data-lang="zh">PDF</span><span data-lang="en">PDF</span></b>
+                      <span><span data-lang="zh">打印级排版</span><span data-lang="en">Print-ready</span></span>
+                    </div>
+                    <div class="de-fmt" data-fmt="html">
+                      <span class="de-ico" data-icon="code" data-size="16"></span>
+                      <b><span data-lang="zh">HTML</span><span data-lang="en">HTML</span></b>
+                      <span><span data-lang="zh">单文件离线打开</span><span data-lang="en">One offline file</span></span>
+                    </div>
+                  </div>
+                  <div class="de-foot">
+                    <span class="de-tip"><span data-lang="zh">PNG · 2× 高清 · 宽 800px</span><span data-lang="en">PNG · 2× sharp · 800px wide</span></span>
+                    <span class="de-go" id="deGo">
+                      <i class="de-spin"></i>
+                      <span class="de-go-t"><span data-lang="zh">导出长图</span><span data-lang="en">Export image</span></span>
+                    </span>
+                  </div>
+                </div>
+                <div class="de-pane de-done">
+                  <div class="de-ok"><span data-icon="check" data-size="22" data-sw="2.8"></span></div>
+                  <b><span data-lang="zh">长图已导出</span><span data-lang="en">Image exported</span></b>
+                  <code class="de-file"><span data-lang="zh">导出指南-长图.png</span><span data-lang="en">export-guide.png</span></code>
+                  <span class="de-meta"><span data-lang="zh">PNG · 2× 高清 · 800 × 1,860 px</span><span data-lang="en">PNG · 2× sharp · 800 × 1,860 px</span></span>
+                  <span class="de-note"><span data-lang="zh">可直接发进社交信息流</span><span data-lang="en">Ready for social feeds</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="appwin-status">
+            <span class="appwin-sb-btn"><span data-icon="folderClock" data-size="13"></span><span data-lang="zh">最近</span><span data-lang="en">Recent</span></span>
+            <span id="heroPos">行 1，列 1</span>
+            <span class="sp"></span>
+            <span class="appwin-sb-save"><span data-icon="checkCircle" data-size="13"></span><span data-lang="zh">本地</span><span data-lang="en">Local</span></span>
+            <span>UTF-8</span>
+            <span>LF</span>
+            <span class="appwin-sb-btn" id="heroStatusTheme"><span data-icon="palette" data-size="13"></span><span id="heroStatusThemeName"><span data-lang="zh">科技蓝</span><span data-lang="en">Tech Blue</span></span></span>
+            <span class="appwin-sb-btn"><span data-icon="book" data-size="13"></span><span data-lang="zh">手册</span><span data-lang="en">Guide</span></span>
+          </div>
+
+          <!-- 主题面板（演示用） -->
+          <div class="demo-pop" id="heroThemePop" aria-hidden="true"></div>
+          <!-- 演示指针与点击波纹 -->
+          <div class="demo-ripple" id="heroRipple" aria-hidden="true"></div>
+          <div class="demo-cursor" id="heroCursor" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 2.6 19.2 11l-6.1 1.3-2.8 6.3z" fill="#211f1c" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+
+      <!-- 左侧：徽章 / 标题 / 副标题 / CTA -->
+      <div class="hero-copy">
+        <div class="hero-badges">
+          <span class="pill accent"><i></i><span data-lang="zh">Markdown 转图片（直发社交网络）· 转 PDF · 转 HTML · Windows / macOS / Linux</span><span data-lang="en">Markdown to image (for social feeds) · PDF · HTML · Windows / macOS / Linux</span></span>
+        </div>
+        <h1>
+          <span data-lang="zh">Markdown 一键转<br><span class="hl">图片 · PDF · HTML</span></span>
+          <span data-lang="en">Turn Markdown into <br><span class="hl">Image · PDF · HTML</span></span>
+        </h1>
+        <p class="hero-sub">
+          <span data-lang="zh">一份 Markdown，三种成品：转<strong>图片</strong>（长图，直发社交网络）、转 <strong>PDF</strong>、转 <strong>HTML</strong>（样式与图片全部内嵌，离线可开）。预览与导出同源，所见即所得；文档里可直接混写 HTML 标签。</span>
+          <span data-lang="en">One Markdown file, three finished outputs: to <strong>image</strong> (one long image for social feeds), to <strong>PDF</strong>, and to <strong>HTML</strong> (styles and images inlined, opens offline). Preview and export share one pipeline — what you see is what you get. You can mix raw HTML tags straight into the document.</span>
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="download.html">
+            <span data-icon="download" data-size="17"></span>
+            <span data-lang="zh">免费下载 · 15 天全功能试用</span><span data-lang="en">Free download · 15-day full trial</span>
+          </a>
+          <a class="btn btn-lg" href="#export-demo">
+            <span data-icon="eye" data-size="17"></span>
+            <span data-lang="zh">看转换效果</span><span data-lang="en">See it convert</span>
+          </a>
+        </div>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 三种转换 ============ -->
+<section class="section" id="convert">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span data-lang="zh">三种转换</span><span data-lang="en">Three conversions</span></div>
+      <h2><span data-lang="zh">Markdown 转图片、转 PDF、转 HTML</span><span data-lang="en">Markdown to image, to PDF, to HTML</span></h2>
+      <p><span data-lang="zh">同一份 Markdown，同一个导出页，三种成品随你选，混写的 HTML 标签同样生效。不装插件、不联网、不注册账号。</span><span data-lang="en">One Markdown file, one export page, three finished outputs — and any HTML you mixed in renders too. No plugins, no network, no account.</span></p>
+    </div>
+
+    <div class="convert reveal">
+      <article class="convert-card">
+        <div class="convert-head">
+          <span class="card-ico info"><span data-icon="image" data-size="20"></span></span>
+          <div>
+            <h3><span data-lang="zh">Markdown 转图片</span><span data-lang="en">Markdown to Image</span></h3>
+            <span class="convert-tag">PNG · JPEG · SVG</span>
+          </div>
+        </div>
+        <p><span data-lang="zh">把整篇文档渲染成一张长图，直接发到社交网络——读者不用点链接、不用装编辑器，滑动就能读完。宽度 360–1600px、像素倍率 1–3x 可调，导出前就告诉你实际输出像素。</span><span data-lang="en">Render the whole document as one long image and post it straight to social feeds — readers scroll and finish it, with no link to tap and no editor to install. Width 360–1600px and pixel scale 1–3× are adjustable, with the real output size shown before export.</span></p>
+        <ul class="convert-list">
+          <li><span data-icon="check" data-size="16" data-sw="2.4"></span><span data-lang="zh">长图直发公众号、小红书、微博与聊天窗口</span><span data-lang="en">Long images ready for feeds, newsletters and chat</span></li>
+          <li><span data-icon="check" data-size="16" data-sw="2.4"></span><span data-lang="zh">1–3x 像素密度，高清屏放大也不糊</span><span data-lang="en">1–3× pixel density — still crisp on high-DPI screens</span></li>
+          <li><span data-icon="check" data-size="16" data-sw="2.4"></span><span data-lang="zh">可显示页码，可一键复制 PNG 到剪贴板</span><span data-lang="en">Optional page number and one-click PNG copy</span></li>
+        </ul>
+        <a class="link-arrow" href="#export-demo"><span data-lang="zh">看转图片演示</span><span data-lang="en">See image export</span><span data-icon="arrowRight" data-size="15"></span></a>
+      </article>
+
+      <article class="convert-card">
+        <div class="convert-head">
+          <span class="card-ico"><span data-icon="printer" data-size="20"></span></span>
+          <div>
+            <h3><span data-lang="zh">Markdown 转 PDF</span><span data-lang="en">Markdown to PDF</span></h3>
+            <span class="convert-tag"><span data-lang="zh">A4 · 打印引擎</span><span data-lang="en">A4 · Print engine</span></span>
+          </div>
+        </div>
+        <p><span data-lang="zh">走系统打印引擎生成 PDF，中文字体正常、目录书签可点击跳转、分页合理，适合存档、签署与对外汇报。</span><span data-lang="en">Goes through the system print engine: correct CJK fonts, clickable TOC bookmarks and sensible pagination — built for archiving, signing and client reports.</span></p>
+        <ul class="convert-list">
+          <li><span data-icon="check" data-size="16" data-sw="2.4"></span><span data-lang="zh">使用当前主题与排版打印，不跑版</span><span data-lang="en">Prints with the current theme and typography — nothing shifts</span></li>
+          <li><span data-icon="check" data-size="16" data-sw="2.4"></span><span data-lang="zh">公式、代码高亮、图表一并静态化</span><span data-lang="en">Math, code highlighting and diagrams all rendered statically</span></li>
+          <li><span data-icon="check" data-size="16" data-sw="2.4"></span><span data-lang="zh">在系统对话框里选择「另存为 PDF」即可</span><span data-lang="en">Pick "Save as PDF" in the system dialog and you are done</span></li>
+        </ul>
+        <a class="link-arrow" href="#export-demo"><span data-lang="zh">看转 PDF 演示</span><span data-lang="en">See PDF export</span><span data-icon="arrowRight" data-size="15"></span></a>
+      </article>
+
+      <article class="convert-card">
+        <div class="convert-head">
+          <span class="card-ico ok"><span data-icon="package" data-size="20"></span></span>
+          <div>
+            <h3><span data-lang="zh">Markdown 转 HTML</span><span data-lang="en">Markdown to HTML</span></h3>
+            <span class="convert-tag"><span data-lang="zh">0 外部依赖 · 离线可开</span><span data-lang="en">Zero dependencies · Opens offline</span></span>
+          </div>
+        </div>
+        <p><span data-lang="zh">样式、图片、公式、图表全部内嵌进一个文件，双击就能打开，换台没有网络的电脑也照样显示。取消「主题样式」后只输出语义化正文。</span><span data-lang="en">Styles, images, math and diagrams all inlined into one file — double-click to open, and it looks the same on a machine with no network. Uncheck "Theme style" for semantic body only.</span></p>
+        <ul class="convert-list">
+          <li><span data-icon="check" data-size="16" data-sw="2.4"></span><span data-lang="zh">内嵌图片 Base64，换电脑也不裂图</span><span data-lang="en">Images embedded as Base64, so nothing breaks elsewhere</span></li>
+          <li><span data-icon="check" data-size="16" data-sw="2.4"></span><span data-lang="zh">自带 CSP 安全策略，默认禁止外部脚本</span><span data-lang="en">Ships with a CSP that blocks external scripts by default</span></li>
+          <li><span data-icon="check" data-size="16" data-sw="2.4"></span><span data-lang="zh">语义化正文可直接嵌进站点或 CMS</span><span data-lang="en">Semantic body pastes straight into a site or CMS</span></li>
+        </ul>
+        <a class="link-arrow" href="#export-demo"><span data-lang="zh">看转 HTML 演示</span><span data-lang="en">See HTML export</span><span data-icon="arrowRight" data-size="15"></span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 导出管线 ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span data-lang="zh">一条管线</span><span data-lang="en">One pipeline</span></div>
+      <h2><span data-lang="zh">预览与导出同源，所以不会跑版</span><span data-lang="en">Preview and export share a renderer — so nothing shifts</span></h2>
+      <p><span data-lang="zh">编辑器右侧看到的每一个像素，都出自与导出完全相同的解析、净化与增强流程。改主题、改选项，预览实时刷新，看到的就是最终产物。</span><span data-lang="en">Every pixel in the preview comes from exactly the same parse, sanitize and enhance steps as the export. Change the theme or any option and the preview refreshes live — what you see is the final output.</span></p>
+    </div>
+
+    <div class="pipeline reveal">
+      <div class="pipe-step">
+        <span class="num">01</span>
+        <h4><span data-lang="zh">Markdown + HTML 源码</span><span data-lang="en">Markdown + HTML source</span></h4>
+        <p><span data-lang="zh">Markdown 与 HTML 标签混写，无需开关。</span><span data-lang="en">Markdown and HTML tags side by side — no switch needed.</span></p>
+      </div>
+      <div class="pipe-step">
+        <span class="num">02</span>
+        <h4><span data-lang="zh">解析</span><span data-lang="en">Parse</span></h4>
+        <p><span data-lang="zh">标题、表格、任务列表、脚注、公式、图表，逐块解析为结构化节点。</span><span data-lang="en">Headings, tables, task lists, footnotes, math and diagrams become structured nodes.</span></p>
+      </div>
+      <div class="pipe-step">
+        <span class="num">03</span>
+        <h4><span data-lang="zh">净化</span><span data-lang="en">Sanitize</span></h4>
+        <p><span data-lang="zh">移除 <code>&lt;script&gt;</code>、<code>iframe</code> 与事件属性，导出文件不会执行任何脚本。</span><span data-lang="en">Strips <code>&lt;script&gt;</code>, <code>iframe</code> and event attributes — the exported file runs no scripts.</span></p>
+      </div>
+      <div class="pipe-step">
+        <span class="num">04</span>
+        <h4><span data-lang="zh">增强</span><span data-lang="en">Enhance</span></h4>
+        <p><span data-lang="zh">代码高亮、KaTeX 公式、Mermaid 图表全部静态化为 HTML / SVG，目录锚点可跳转。</span><span data-lang="en">Code highlighting, KaTeX math and Mermaid diagrams are rendered to static HTML / SVG; TOC anchors jump on click.</span></p>
+      </div>
+      <div class="pipe-step final">
+        <span class="num">05</span>
+        <h4><span data-lang="zh">图片 / PDF / HTML</span><span data-lang="en">Image / PDF / HTML</span></h4>
+        <p><span data-lang="zh">同一个渲染结果再按格式打包：长图（PNG / JPEG / SVG）、PDF，或样式与图片全部内嵌的单文件 HTML。</span><span data-lang="en">The same rendered result is then packed per format: a long image (PNG / JPEG / SVG), a PDF, or one self-contained HTML file with styles and images inlined.</span></p>
+      </div>
+    </div>
+
+    <div class="grid grid-4 mt-48 reveal">
+      <div class="card">
+        <div class="card-ico"><span data-icon="layers" data-size="20"></span></div>
+        <h3><span data-lang="zh">Markdown + HTML 语法</span><span data-lang="en">Markdown + HTML syntax</span></h3>
+        <p><span data-lang="zh">块级与行内 HTML 直接写：<code>&lt;details&gt;</code>、<code>&lt;span style&gt;</code>、<code>&lt;mark&gt;</code>、<code>&lt;kbd&gt;</code>；脚本、表单与远程图片会被拦截。</span><span data-lang="en">Block and inline HTML straight in the text: <code>&lt;details&gt;</code>, <code>&lt;span style&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;kbd&gt;</code>; scripts, forms and remote images are blocked.</span></p>
+      </div>
+      <div class="card">
+        <div class="card-ico"><span data-icon="wifiOff" data-size="20"></span></div>
+        <h3><span data-lang="zh">离线可用</span><span data-lang="en">Works offline</span></h3>
+        <p><span data-lang="zh">没有 CDN，没有外链字体，没有远程脚本。断网、换电脑、十年后打开，样子都不变。</span><span data-lang="en">No CDN, no remote fonts, no remote scripts. Offline, on another machine, ten years from now — it still looks the same.</span></p>
+      </div>
+      <div class="card">
+        <div class="card-ico ok"><span data-icon="shield" data-size="20"></span></div>
+        <h3><span data-lang="zh">导出前校验</span><span data-lang="en">Pre-export checks</span></h3>
+        <p><span data-lang="zh">本地图片能否解析、有没有缺失资源、有没有危险节点，逐项检查并给出结论，绝不静默生成裂图网页。</span><span data-lang="en">Whether local images resolve, whether anything is missing, whether unsafe nodes slipped in — all checked and reported. Never silently ship a page with broken images.</span></p>
+      </div>
+      <div class="card">
+        <div class="card-ico info"><span data-icon="code" data-size="20"></span></div>
+        <h3><span data-lang="zh">可嵌入的语义化正文</span><span data-lang="en">Embeddable semantic body</span></h3>
+        <p><span data-lang="zh">取消「主题样式」后只输出语义化标签，不带任何卡片样式，可直接粘进现有站点、CMS 或博客后台。</span><span data-lang="en">Uncheck "Theme style" and the output is semantic tags with no card styling — paste it straight into an existing site, CMS or blog editor.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 导出页交互演示 ============ -->
+<section class="section section-alt" id="export-demo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span data-lang="zh">Markdown 转换</span><span data-lang="en">Markdown conversion</span></div>
+      <h2><span data-lang="zh">转图片、转 PDF、转 HTML，都在这一页</span><span data-lang="en">To image, to PDF, to HTML — all on one page</span></h2>
+      <p><span data-lang="zh">下面是可以真实操作的演示。切换输出格式、勾选选项、换主题，右侧预览会像应用里一样实时刷新——它就是最终产物。</span><span data-lang="en">This is a working demo. Switch the output format, tick options, change the theme — the preview on the right refreshes exactly as it does in the app. It is the final output.</span></p>
+    </div>
+
+    <div class="demo reveal" id="exportDemo">
+      <header class="xp-head">
+        <button type="button" class="xp-back" id="demoBack"><span data-icon="arrowLeft" data-size="15"></span><span data-lang="zh">返回编辑</span><span data-lang="en">Back to editor</span></button>
+        <strong><span data-lang="zh">导出</span><span data-lang="en">Export</span></strong>
+        <span class="xp-sub"><span data-lang="zh">把当前文档转成图片、PDF 或 HTML</span><span data-lang="en">Convert the document to an image, a PDF or HTML</span></span>
+        <div class="xp-spacer"></div>
+        <label class="xp-preset"><span data-lang="zh">导出预设</span><span data-lang="en">Preset</span>
+          <select id="demoPreset" aria-label="导出预设">
+            <option value="default" data-opt-zh="默认 · 完整网页 + 内嵌图片" data-opt-en="Default · Full page + embedded images">默认 · 完整网页 + 内嵌图片</option>
+            <option value="client" data-opt-zh="交付客户 · 含目录 + 作者" data-opt-en="For a client · With TOC + author">交付客户 · 含目录 + 作者</option>
+            <option value="embed" data-opt-zh="嵌入站点 · 仅正文片段" data-opt-en="Embed in a site · Body snippet only">嵌入站点 · 仅正文片段</option>
+            <option value="archive" data-opt-zh="打印存档 · PDF" data-opt-en="Print archive · PDF">打印存档 · PDF</option>
+          </select>
+        </label>
+        <button type="button" class="xp-close" id="demoClose" aria-label="关闭"><span data-icon="x" data-size="15"></span></button>
+      </header>
+
+      <div class="xp-body">
+        <aside class="xp-options">
+          <section>
+            <h4><span data-lang="zh">输出格式</span><span data-lang="en">Output format</span></h4>
+            <div class="xp-seg" id="demoFmt">
+              <button type="button" data-fmt="html" class="on"><span data-lang="zh">HTML</span><span data-lang="en">HTML</span></button>
+              <button type="button" data-fmt="pdf"><span data-lang="zh">PDF</span><span data-lang="en">PDF</span></button>
+              <button type="button" data-fmt="image"><span data-lang="zh">图片</span><span data-lang="en">Image</span></button>
+            </div>
+            <p class="xp-hint" id="demoHint"></p>
+          </section>
+
+          <section id="demoImgSec" hidden>
+            <h4><span data-lang="zh">图片格式</span><span data-lang="en">Image format</span></h4>
+            <div class="xp-seg" id="demoImgFmt">
+              <button type="button" data-ifmt="png" class="on">PNG</button>
+              <button type="button" data-ifmt="jpeg">JPEG</button>
+              <button type="button" data-ifmt="svg">SVG</button>
+            </div>
+            <label class="xp-range"><span data-lang="zh">宽度</span><span data-lang="en">Width</span><input type="range" id="demoImgW" min="360" max="1600" step="20" value="800" aria-label="图片宽度"><b id="demoImgWVal">800px</b></label>
+            <div id="demoScaleWrap">
+              <label class="xp-range"><span data-lang="zh">像素倍率</span><span data-lang="en">Pixel scale</span><input type="range" id="demoImgScale" min="1" max="3" step="1" value="1" aria-label="像素倍率"><b id="demoImgScaleVal">1x</b></label>
+              <p class="xp-dims" id="demoDims"></p>
+              <p class="xp-hint"><span data-lang="zh">提高导出像素密度，不放大预览；2x 的像素数量为 1x 的四倍。</span><span data-lang="en">Raises export pixel density without enlarging the preview; 2x has four times the pixels of 1x.</span></p>
+            </div>
+            <p class="xp-hint" id="demoSvgHint" hidden><span data-lang="zh">SVG 为矢量，无需像素倍率；采用浏览器兼容的 foreignObject。</span><span data-lang="en">SVG is vector, so pixel scale does not apply; it uses browser-compatible foreignObject.</span></p>
+            <label class="xp-opt"><input type="checkbox" id="demoOptPageNum"><span><b><span data-lang="zh">显示页码</span><span data-lang="en">Show page number</span></b><small><span data-lang="zh">在图片底部显示第 1 页。</span><span data-lang="en">Shows "Page 1" at the bottom of the image.</span></small></span></label>
+            <p class="xp-hint"><span data-lang="zh">使用编辑区「主题风格」面板中选择的样式与字体。</span><span data-lang="en">Uses the style and font chosen in the editor's Theme style panel.</span></p>
+          </section>
+
+          <section>
+            <h4><span data-lang="zh">主题风格</span><span data-lang="en">Theme</span></h4>
+            <div class="xp-themes" id="demoTheme"></div>
+          </section>
+
+          <section>
+            <h4><span data-lang="zh">选项</span><span data-lang="en">Options</span></h4>
+            <label class="xp-opt" id="demoOptThemeRow"><input type="checkbox" id="demoOptTheme" checked><span><b><span data-lang="zh">主题样式</span><span data-lang="en">Theme style</span></b><small id="demoOptThemeDesc"></small></span></label>
+            <label class="xp-opt" id="demoOptEmbedRow"><input type="checkbox" id="demoOptEmbed" checked><span><b><span data-lang="zh">内嵌图片</span><span data-lang="en">Embed images</span></b><small><span data-lang="zh">本地图片转为 Base64，换台电脑也不裂图。</span><span data-lang="en">Local images become Base64, so nothing breaks on another machine.</span></small></span></label>
+            <p class="xp-hint warning" id="demoEmbedWarn" hidden><span data-lang="zh">请将 HTML 保存在原文档旁，并保留图片文件夹。</span><span data-lang="en">Keep the HTML next to the original document and do not delete the image folder.</span></p>
+            <label class="xp-opt"><input type="checkbox" id="demoOptToc" checked><span><b><span data-lang="zh">生成目录</span><span data-lang="en">Generate table of contents</span></b><small><span data-lang="zh">按标题层级生成，锚点可点击跳转。</span><span data-lang="en">Built from heading levels, with clickable anchors.</span></small></span></label>
+            <label class="xp-opt"><input type="checkbox" id="demoOptMeta" checked><span><b><span data-lang="zh">显示元信息</span><span data-lang="en">Show metadata</span></b><small><span data-lang="zh">在正文顶部显示作者与日期。</span><span data-lang="en">Shows author and date at the top of the body.</span></small></span></label>
+            <label class="xp-opt" id="demoOptCompressRow"><input type="checkbox" id="demoOptCompress"><span><b><span data-lang="zh">压缩输出</span><span data-lang="en">Minify output</span></b><small><span data-lang="zh">裁剪样式空白，保留代码与正文内容。</span><span data-lang="en">Trims whitespace from styles while keeping code and body intact.</span></small></span></label>
+            <label class="xp-field"><span data-lang="zh">页面标题</span><span data-lang="en">Page title</span><input id="demoOptTitle" autocomplete="off" data-ph-zh="留空则使用文件名" data-ph-en="Defaults to the file name"></label>
+            <label class="xp-field"><span data-lang="zh">作者</span><span data-lang="en">Author</span><input id="demoOptAuthor" autocomplete="off" data-ph-zh="显示在正文顶部" data-ph-en="Shown at the top of the body"></label>
+          </section>
+
+          <section id="demoValidateSec">
+            <h4><span data-lang="zh">导出前校验</span><span data-lang="en">Pre-export checks</span></h4>
+            <div class="xp-check"><span data-icon="checkCircle" data-size="14"></span><span id="demoCheckText"></span></div>
+            <button type="button" class="xp-detail-btn" id="demoValidateBtn"><span data-lang="zh">查看校验详情 →</span><span data-lang="en">View check details →</span></button>
+            <div class="xp-details" id="demoCheckDetails" hidden>
+              <p><span data-lang="zh">图片与图表均在本机校验，不下载远程图片。</span><span data-lang="en">Images and diagrams are checked locally; remote images are never downloaded.</span></p>
+              <p><span data-lang="zh">2 张本地图片可解析，将内嵌为 Base64（合计 1.4 MB）。</span><span data-lang="en">2 local images resolve and will be embedded as Base64 (1.4 MB total).</span></p>
+              <p><span data-lang="zh">封面图超过 1 MB，内嵌后文件体积偏大，建议先压缩。</span><span data-lang="en">The cover image exceeds 1 MB; embedding makes the file large, so consider compressing it first.</span></p>
+            </div>
+          </section>
+        </aside>
+
+        <section class="xp-preview">
+          <div class="xp-browser">
+            <div class="xp-bar"><span data-icon="globe" data-size="14"></span><span class="xp-url" id="demoUrl">导出指南.html</span><small><span data-lang="zh">实时预览 · 与导出同源</span><span data-lang="en">Live preview · same renderer as export</span></small></div>
+            <div class="xp-stage" id="demoStage"><div id="demoDoc"></div></div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="xp-foot">
+        <span data-icon="shield" data-size="15"></span>
+        <span class="xp-est" id="demoEst"></span>
+        <div class="xp-spacer"></div>
+        <button type="button" id="demoCopyBtn"><span data-icon="copy" data-size="15"></span><span id="demoCopyLabel"></span></button>
+        <button type="button" id="demoPrintBtn"><span data-icon="printer" data-size="15"></span><span data-lang="zh">打印</span><span data-lang="en">Print</span></button>
+        <button type="button" class="primary" id="demoExportBtn"><span id="demoExportIcon" data-icon="export" data-size="15"></span><span id="demoExportLabel"></span></button>
+      </footer>
+
+      <div class="xp-success" id="demoSuccess" hidden>
+        <div>
+          <span class="success-icon" data-icon="checkCircle" data-size="36"></span>
+          <h2><span data-lang="zh">导出完成</span><span data-lang="en">Export complete</span></h2>
+          <p class="xp-path" id="demoSuccPath"></p>
+          <p id="demoSuccMeta"></p>
+          <div class="xp-success-actions">
+            <button type="button" id="demoOpenBrowser"><span data-icon="globe" data-size="15"></span><span data-lang="zh">在浏览器中打开</span><span data-lang="en">Open in browser</span></button>
+            <button type="button" id="demoCopyPath"><span data-icon="copy" data-size="15"></span><span data-lang="zh">复制路径</span><span data-lang="en">Copy path</span></button>
+            <button type="button" class="primary" id="demoBackEdit"><span data-lang="zh">继续编辑</span><span data-lang="en">Keep editing</span></button>
+            <button type="button" id="demoBackExport"><span data-lang="zh">返回导出</span><span data-lang="en">Back to export</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 主题画廊 ============ -->
+<section class="section" id="themes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span data-lang="zh">主题风格</span><span data-lang="en">Themes</span></div>
+      <h2><span data-lang="zh">6 种主题风格，排版随你调</span><span data-lang="en">6 theme styles, typography on your terms</span></h2>
+      <p><span data-lang="zh">5 套卡片主题各有自己的标题、列表、引用与代码块处理，另有「无主题」输出纯白语义化正文。字号、行高、圆角、字体、画布宽度（默认 800px）与背景都可以再微调，预览与导出统一使用这套设置。</span><span data-lang="en">Five card styles each treat headings, lists, quotes and code their own way, plus No theme for a plain semantic article. Font size, line height, corner radius, typeface, canvas width (800px by default) and background are all adjustable, and preview and export use the same settings.</span></p>
+    </div>
+
+    <div class="gallery reveal">
+      <div class="theme-list" id="themeList" role="group" aria-label="主题列表"></div>
+      <div>
+        <div class="gallery-stage" id="galleryStage"></div>
+        <div class="typo-bar">
+          <div class="typo-item">
+            <label for="gFs"><span data-lang="zh">字号</span><span data-lang="en">Size</span></label>
+            <input type="range" id="gFs" min="13" max="20" step="0.5" value="16">
+            <b id="gFsVal">16px</b>
+          </div>
+          <div class="typo-item">
+            <label for="gLh"><span data-lang="zh">行高</span><span data-lang="en">Line</span></label>
+            <input type="range" id="gLh" min="1.4" max="2.1" step="0.05" value="1.75">
+            <b id="gLhVal">1.75</b>
+          </div>
+          <div class="typo-item">
+            <label for="gRadius"><span data-lang="zh">圆角</span><span data-lang="en">Radius</span></label>
+            <input type="range" id="gRadius" min="0" max="24" step="1" value="12">
+            <b id="gRadiusVal">12px</b>
+          </div>
+          <div class="typo-item">
+            <label for="gFont"><span data-lang="zh">字体</span><span data-lang="en">Font</span></label>
+            <select id="gFont">
+              <option value="default" data-opt-zh="默认字体" data-opt-en="Default font">默认字体</option>
+              <option value="sans" data-opt-zh="无衬线" data-opt-en="Sans-serif">无衬线</option>
+              <option value="serif" data-opt-zh="衬线" data-opt-en="Serif">衬线</option>
+              <option value="mono" data-opt-zh="等宽" data-opt-en="Monospace">等宽</option>
+            </select>
+          </div>
+          <div class="typo-item" style="flex:1 1 100%">
+            <label><span data-lang="zh">背景</span><span data-lang="en">Bg</span></label>
+            <div class="segfull" id="gBg" style="flex:1">
+              <button type="button" data-bg="theme" class="active"><span data-lang="zh">跟随主题</span><span data-lang="en">Follow theme</span></button>
+              <button type="button" data-bg="solid"><span data-lang="zh">纯色</span><span data-lang="en">Solid</span></button>
+              <button type="button" data-bg="gradient"><span data-lang="zh">渐变</span><span data-lang="en">Gradient</span></button>
+              <button type="button" data-bg="texture"><span data-lang="zh">纹理</span><span data-lang="en">Texture</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 特性交错 ============ -->
+<section class="section">
+  <div class="wrap">
+
+    <div class="feature-row reveal">
+      <div class="feature-text">
+        <div class="eyebrow"><span data-lang="zh">编辑器</span><span data-lang="en">Editor</span></div>
+        <h3><span data-lang="zh">写作时该有的，都在</span><span data-lang="en">Everything you need while writing</span></h3>
+        <p><span data-lang="zh">分栏、仅编辑、仅预览三种视图随时切换；大纲跟着标题实时更新；查找与替换支持大小写、全词与正则。多个文档用标签页管理，拖进来就能打开。</span><span data-lang="en">Switch between split, editor-only and preview-only at any time. The outline follows your headings live, and find &amp; replace supports case, whole word and regex. Multiple documents live in tabs, and you can open a file by dragging it in.</span></p>
+        <ul class="feature-points">
+          <li><span data-icon="check" data-size="18" data-sw="2.4"></span><span data-lang="zh">源码着色、行号、可拖动的分栏分隔条（双击复位）</span><span data-lang="en">Source colouring, line numbers, a draggable splitter (double-click to reset)</span></li>
+          <li><span data-icon="check" data-size="18" data-sw="2.4"></span><span data-lang="zh">查找与替换：区分大小写 / 全词匹配 / 正则表达式</span><span data-lang="en">Find &amp; replace: match case / whole word / regular expression</span></li>
+          <li><span data-icon="check" data-size="18" data-sw="2.4"></span><span data-lang="zh">编辑区与预览按比例同步滚动</span><span data-lang="en">Editor and preview scroll in proportion</span></li>
+          <li><span data-icon="check" data-size="18" data-sw="2.4"></span><span data-lang="zh">自动保存草稿，异常退出后重启可恢复</span><span data-lang="en">Auto-saved drafts, recoverable after an unexpected exit</span></li>
+          <li><span data-icon="check" data-size="18" data-sw="2.4"></span><span data-lang="zh">智能标点：弯引号、破折号、©、±、…</span><span data-lang="en">Smart punctuation: curly quotes, em dashes, ©, ±, …</span></li>
+          <li><span data-icon="check" data-size="18" data-sw="2.4"></span><span data-lang="zh">支持 Markdown 与 HTML 语法混写</span><span data-lang="en">Mix Markdown and HTML syntax freely</span></li>
+        </ul>
+      </div>
+      <div class="feature-visual">
+        <div class="bpwin">
+          <div class="bpwin-tabs">
+            <div class="bpwin-tab"><span data-icon="globe" data-size="13"></span><span data-lang="zh">导出指南.md — 浏览器预览</span><span data-lang="en">export-guide.md — Browser Preview</span></div>
+          </div>
+          <div class="bpwin-bar">
+            <span class="bpwin-nav" data-icon="arrowLeft" data-size="14"></span>
+            <span class="bpwin-nav" data-icon="refresh" data-size="14"></span>
+            <div class="bpwin-url">
+              <span data-icon="lock" data-size="11"></span>
+              <span class="txt">file:///…/MarkdownPad/preview/export-guide.html</span>
+              <span class="badge"><i></i><span data-lang="zh">实时同步</span><span data-lang="en">Live sync</span></span>
+            </div>
+            <span class="btn btn-sm" style="height:26px;font-size:11.5px"><span data-lang="zh">实时同步：开</span><span data-lang="en">Live sync: on</span></span>
+          </div>
+          <div class="bpwin-content">
+            <article class="md-body theme-github">
+              <h1><span data-lang="zh">Markdown 一键转图片 / PDF / HTML</span><span data-lang="en">Markdown to Image / PDF / HTML in one click</span></h1>
+              <p><span data-lang="zh">按 <kbd>F5</kbd> 打开浏览器预览：窗口可以拖到一边，边改边看；关闭实时同步后，按 <kbd>F5</kbd> 手动刷新。</span><span data-lang="en">Press <kbd>F5</kbd> to open the browser preview: drag the window aside and keep typing. Turn live sync off and press <kbd>F5</kbd> to refresh manually.</span></p>
+              <div class="callout callout-tip"><div class="callout-title"><span data-lang="zh">提示</span><span data-lang="en">Tip</span></div><div class="callout-body"><p><span data-lang="zh">预览里的这一段，与导出文件里的这一段，是同一份 HTML。</span><span data-lang="en">This paragraph in the preview and this paragraph in the exported file are the same HTML.</span></p></div></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 授权 ============ -->
+<section class="section section-alt" id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span data-lang="zh">授权</span><span data-lang="en">Pricing</span></div>
+      <h2><span data-lang="zh">一次买断，终身升级</span><span data-lang="en">Buy once, upgrade forever</span></h2>
+      <p><span data-lang="zh">没有订阅，没有年费，没有功能分级。试用期内所有功能完整可用，不弹窗打扰，无需绑定支付方式。</span><span data-lang="en">No subscription, no annual fee, no feature tiers. Every feature works during the trial — no nag screens, no payment method required.</span></p>
+    </div>
+
+    <div class="pricing reveal">
+      <div class="price-card">
+        <h3><span data-lang="zh">全功能试用</span><span data-lang="en">Full-feature trial</span></h3>
+        <p class="desc"><span data-lang="zh">先写几份真文档，再决定</span><span data-lang="en">Write a few real documents, then decide</span></p>
+        <div class="price-amount"><b>15</b><span><span data-lang="zh">天 · 免费</span><span data-lang="en">days · free</span></span></div>
+        <p class="price-note"><span data-lang="zh">不弹窗打扰，无需绑定支付方式</span><span data-lang="en">No nag screens, no payment method required</span></p>
+        <ul class="price-list">
+          <li><span data-icon="check" data-size="17" data-sw="2.4"></span><span data-lang="zh">全部功能完整可用，无任何限制</span><span data-lang="en">Every feature, no restrictions</span></li>
+          <li><span data-icon="check" data-size="17" data-sw="2.4"></span><span data-lang="zh">全部功能与 6 种主题风格</span><span data-lang="en">All features and 6 theme styles</span></li>
+          <li><span data-icon="check" data-size="17" data-sw="2.4"></span><span data-lang="zh">三种输出格式，含长图导出</span><span data-lang="en">All three output formats, including long images</span></li>
+          <li><span data-icon="check" data-size="17" data-sw="2.4"></span><span data-lang="zh">到期后已有文档仍可打开、查看与导出</span><span data-lang="en">After expiry, existing documents can still be opened, viewed and exported</span></li>
+        </ul>
+        <a class="btn" href="download.html"><span data-icon="download" data-size="16"></span><span data-lang="zh">下载并开始试用</span><span data-lang="en">Download and start</span></a>
+        <p class="price-foot"><span data-lang="zh">下载即用，无需注册账号</span><span data-lang="en">Download and go — no account needed</span></p>
+      </div>
+
+      <div class="price-card featured">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <h3 style="margin:0"><span data-lang="zh">终身授权</span><span data-lang="en">Lifetime license</span></h3>
+          <span class="tag accent"><span data-lang="zh">推荐</span><span data-lang="en">Recommended</span></span>
+        </div>
+        <p class="desc"><span data-lang="zh">一次付款，永久拥有</span><span data-lang="en">Pay once, own it forever</span></p>
+        <div class="price-amount"><b>$14.99</b><span><span data-lang="zh">一次性买断</span><span data-lang="en">one-time purchase</span></span></div>
+        <p class="price-note"><span data-lang="zh">30 天内无理由全额退款</span><span data-lang="en">30-day no-questions refund</span></p>
+        <ul class="price-list">
+          <li><span data-icon="check" data-size="17" data-sw="2.4"></span><span data-lang="zh"><strong>单用户 3 台设备</strong> —— 反激活后可在新设备上激活</span><span data-lang="en"><strong>1 user, 3 devices</strong> — deactivate to activate on a new machine</span></li>
+          <li><span data-icon="check" data-size="17" data-sw="2.4"></span><span data-lang="zh"><strong>含商业使用</strong> —— 个人与公司场景都覆盖</span><span data-lang="en"><strong>Commercial use included</strong> — personal and company work alike</span></li>
+          <li><span data-icon="check" data-size="17" data-sw="2.4"></span><span data-lang="zh"><strong>终身免费升级</strong> —— 含跨大版本</span><span data-lang="en"><strong>Free lifetime upgrades</strong> — major versions included</span></li>
+          <li><span data-icon="check" data-size="17" data-sw="2.4"></span><span data-lang="zh">稳定版 / 预览版更新通道可切换</span><span data-lang="en">Switch between stable and beta update channels</span></li>
+          <li><span data-icon="check" data-size="17" data-sw="2.4"></span><span data-lang="zh">购买后立即激活，无需等待</span><span data-lang="en">Activates immediately after purchase</span></li>
+        </ul>
+        <a class="btn btn-primary" href="download.html"><span data-icon="star" data-size="16"></span><span data-lang="zh">购买终身授权</span><span data-lang="en">Buy lifetime license</span></a>
+        <p class="price-foot"><span data-lang="zh">已有许可证？下载后在「授权与试用」中输入密钥激活</span><span data-lang="en">Already have a key? Enter it under License &amp; Trial after installing</span></p>
+      </div>
+    </div>
+
+    <div class="trial-bar reveal">
+      <div class="ico"><span data-icon="lock" data-size="19"></span></div>
+      <div style="flex:1;min-width:240px">
+        <b><span data-lang="zh">你的数据永远不被锁</span><span data-lang="en">Your data is never locked</span></b>
+        <span><span data-lang="zh">即使授权过期，已有文档仍可正常打开、查看与导出。暂停的只是编辑与新建——购买或激活后立即恢复全部功能。</span><span data-lang="en">Even if your license expires, existing documents can still be opened, viewed and exported. Only editing and creating are paused — buy or activate to restore everything immediately.</span></span>
+      </div>
+    </div>
+
+    <div class="preserve reveal">
+      <div class="preserve-item">
+        <b><span data-icon="checkCircle" data-size="17"></span><span data-lang="zh">打开</span><span data-lang="en">Open</span></b>
+        <p><span data-lang="zh">过期后依然可以打开任何已有文档，不弹窗拦截，不加水印。</span><span data-lang="en">Open any existing document after expiry — no blocking dialogs, no watermarks.</span></p>
+      </div>
+      <div class="preserve-item">
+        <b><span data-icon="checkCircle" data-size="17"></span><span data-lang="zh">查看</span><span data-lang="en">View</span></b>
+        <p><span data-lang="zh">预览、大纲、主题切换全部可用，你写的东西始终读得到。</span><span data-lang="en">Preview, outline and theme switching all stay available. What you wrote stays readable.</span></p>
+      </div>
+      <div class="preserve-item">
+        <b><span data-icon="checkCircle" data-size="17"></span><span data-lang="zh">导出</span><span data-lang="en">Export</span></b>
+        <p><span data-lang="zh">三种输出格式照常可用，交付不会因为授权状态而中断。</span><span data-lang="en">All three output formats keep working, so a hand-off is never blocked by license state.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2><span data-lang="zh">常见问题</span><span data-lang="en">Frequently asked</span></h2>
+    </div>
+
+    <div class="faq reveal">
+      <div class="faq-item open">
+        <button type="button" class="faq-q" aria-expanded="true"><span data-lang="zh">Markdown 怎么转成图片？</span><span data-lang="en">How do I convert Markdown to an image?</span><span class="ic" data-icon="plus" data-size="18"></span></button>
+        <div class="faq-a">
+          <p><span data-lang="zh">在导出页把输出格式选为「图片」，整篇文档会渲染成一张长图。支持 PNG / JPEG / SVG；宽度 360–1600px（默认 800px）、像素倍率 1–3x 可调，导出前就会显示实际输出像素，也可以显示页码或直接复制 PNG。工具栏的导出下拉菜单里还能跳过设置，直接「保存为 PNG / JPEG / SVG」。</span><span data-lang="en">Pick "Image" as the output format on the export page and the whole document is rendered as one long image. PNG / JPEG / SVG are supported; width is 360–1600px (800px by default) and pixel scale is 1–3×, the real output pixel size is shown before export, and you can add a page number or copy the PNG straight away. The toolbar's export menu can also "Save as PNG / JPEG / SVG" without opening the settings.</span></p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span data-lang="zh">为什么说 Markdown 转图片特别适合社交网络分发？</span><span data-lang="en">Why is Markdown-to-image so good for social distribution?</span><span class="ic" data-icon="plus" data-size="18"></span></button>
+        <div class="faq-a">
+          <p><span data-lang="zh">社交信息流不适合长文，也不适合 <code>.md</code> 文件。转成一张长图后，读者在信息流里滑动就能读完，不用点外链、不用下附件、不用装编辑器，读完的概率明显更高。宽度 360–1600px 可调，竖屏信息流、公众号正文、聊天窗口都不会被裁切；1–3x 像素倍率保证高清屏上文字依然锐利；6 种主题风格（含无主题）让每篇内容都保持同一个品牌视觉。公众号、小红书、微博、知乎、即刻、X、LinkedIn、Telegram、Discord 都能直接发。</span><span data-lang="en">Social feeds are not built for long documents or <code>.md</code> files. As one long image, readers scroll and finish it right in the feed — no outbound link, no attachment, no editor to install, so far more people read to the end. Width is adjustable from 360 to 1600px, so vertical feeds, newsletter bodies and chat windows never crop it; a 1–3× pixel scale keeps text sharp on high-DPI screens; and 6 theme styles (including No theme) keep every post on the same brand. It posts straight to WeChat, RED, Weibo, Zhihu, Jike, X, LinkedIn, Telegram and Discord.</span></p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span data-lang="zh">除了 Markdown，还支持 HTML 语法吗？</span><span data-lang="en">Besides Markdown, does it support HTML syntax?</span><span class="ic" data-icon="plus" data-size="18"></span></button>
+        <div class="faq-a">
+          <p><span data-lang="zh">支持，块级与行内标签都可以：<code>&lt;div&gt;</code>、<code>&lt;details&gt;</code>、<code>&lt;table&gt;</code>、<code>&lt;span style&gt;</code>、<code>&lt;mark&gt;</code>、<code>&lt;kbd&gt;</code>，与 Markdown 混排、一起预览与导出。导出前统一净化：移除 <code>&lt;script&gt;</code>、<code>iframe</code>、表单与事件属性；原始 <code>&lt;img&gt;</code> 支持文档目录内相对路径与 Data URL，远程图片会被拦截并显示为「图片不可用」占位。</span><span data-lang="en">Yes — both block and inline tags work: <code>&lt;div&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;span style&gt;</code>, <code>&lt;mark&gt;</code> and <code>&lt;kbd&gt;</code> mix with Markdown, previewed and exported together. Everything is sanitized first: <code>&lt;script&gt;</code>, <code>iframe</code>, forms and event handlers are removed; raw <code>&lt;img&gt;</code> accepts relative paths in the document folder and data URLs, while remote images are blocked and shown as an unavailable placeholder.</span></p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span data-lang="zh">Markdown 怎么转成 PDF？</span><span data-lang="en">How do I convert Markdown to PDF?</span><span class="ic" data-icon="plus" data-size="18"></span></button>
+        <div class="faq-a">
+          <p><span data-lang="zh">在导出页把输出格式选为「PDF」，按当前主题与排版调用系统打印引擎，在打印对话框里选择「另存为 PDF」即可。中文字体正常、目录书签可点击跳转、分页合理，公式、代码高亮与图表都会静态化，适合存档与签署。</span><span data-lang="en">Pick "PDF" as the output format on the export page: it prints with the current theme and typography through the system print engine, and you choose "Save as PDF" in the dialog. CJK fonts render correctly, TOC bookmarks are clickable and pagination is sensible; math, code highlighting and diagrams are all rendered statically — good for archiving and signing.</span></p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span data-lang="zh">Markdown 怎么转成 HTML？</span><span data-lang="en">How do I convert Markdown to HTML?</span><span class="ic" data-icon="plus" data-size="18"></span></button>
+        <div class="faq-a">
+          <p><span data-lang="zh">在导出页把输出格式选为「HTML」，样式、图片、公式、图表会全部内嵌进一个文件，双击即可离线打开。在「主题风格」选「无主题」或取消「主题样式」，都只输出语义化正文，可以直接粘贴进现有站点或 CMS 的源码模式；导出文件自带 CSP 安全策略，默认禁止外部脚本与表单提交。</span><span data-lang="en">Pick "HTML" as the output format on the export page: styles, images, math and diagrams are all inlined into one file that opens offline on a double-click. Pick "No theme" in Theme style or uncheck "Theme style" to output semantic body only, ready to paste into the source view of an existing site or CMS; exported files ship with a CSP that blocks external scripts and form submission by default.</span></p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span data-lang="zh">导出的 HTML 文件，对方需要装什么吗？</span><span data-lang="en">Does the recipient need to install anything to open the exported HTML?</span><span class="ic" data-icon="plus" data-size="18"></span></button>
+        <div class="faq-a">
+          <p><span data-lang="zh">不需要。导出的 HTML 不依赖任何外部资源，双击用系统自带浏览器打开即可——不需要装编辑器，也不需要联网。样式、图片、公式、图表与代码高亮全部内嵌在这一个文件里。</span><span data-lang="en">No. The exported HTML has no external dependencies: double-click and it opens in the system browser — no editor to install, no network needed. Styles, images, math, diagrams and code highlighting are all embedded in that one file.</span></p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span data-lang="zh">预览好看、导出会不会跑版？</span><span data-lang="en">Will the export differ from what I see in the preview?</span><span class="ic" data-icon="plus" data-size="18"></span></button>
+        <div class="faq-a">
+          <p><span data-lang="zh">不会。预览与导出共用同一条渲染管线（解析 → 净化 → 增强），导出页右侧的预览就是最终产物。改主题、改选项，它会实时刷新。</span><span data-lang="en">No. Preview and export share one rendering pipeline (parse → sanitize → enhance), and the preview in the export page is the final output. Change the theme or any option and it refreshes live.</span></p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span data-lang="zh">导出文件里的脚本会被执行吗？</span><span data-lang="en">Can scripts run inside the exported file?</span><span class="ic" data-icon="plus" data-size="18"></span></button>
+        <div class="faq-a">
+          <p><span data-lang="zh">不会。导出前会经过净化器，移除 <code>&lt;script&gt;</code>、<code>iframe</code> 与事件属性（如 <code>onclick</code>），导出前校验会明确告诉你拦下了什么。公式与图表在导出时已静态化为 HTML / SVG，不依赖 JS 运行。</span><span data-lang="en">No. Output goes through a sanitizer that strips <code>&lt;script&gt;</code>, <code>iframe</code> and event attributes such as <code>onclick</code>, and the pre-export checks tell you exactly what was blocked. Math and diagrams are rendered to static HTML / SVG on export, so nothing depends on JavaScript at runtime.</span></p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span data-lang="zh">本地图片怎么处理？</span><span data-lang="en">What happens to local images?</span><span class="ic" data-icon="plus" data-size="18"></span></button>
+        <div class="faq-a">
+          <p><span data-lang="zh">勾选「内嵌图片」后，本地图片会转为 Base64 写进文件，换台电脑也不裂图。导出前校验会逐项列出图片是否可解析、体积多大；缺失或过大的图片会先提醒你，无法解析的图片在预览里显示为「图片不可用」占位，不会出现裂图。</span><span data-lang="en">With "Embed images" on, local images are converted to Base64 inside the file, so nothing breaks on another computer. Pre-export checks list every image with whether it resolves and how large it is, and warn you about anything missing or oversized; unresolvable images show an unavailable placeholder in the preview instead of a broken image.</span></p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span data-lang="zh">支持哪些平台？</span><span data-lang="en">Which platforms are supported?</span><span class="ic" data-icon="plus" data-size="18"></span></button>
+        <div class="faq-a">
+          <p><span data-lang="zh">Windows、macOS 与 Linux。快捷键遵循各平台惯例，macOS 上使用 ⌘ 代替 Ctrl。</span><span data-lang="en">Windows, macOS and Linux. Shortcuts follow platform conventions — on macOS, ⌘ replaces Ctrl.</span></p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span data-lang="zh">一个授权能装几台设备？</span><span data-lang="en">How many devices can one license cover?</span><span class="ic" data-icon="plus" data-size="18"></span></button>
+        <div class="faq-a">
+          <p><span data-lang="zh">单用户 3 台设备。更换设备时，在旧设备上反激活即可释放名额；更换设备不影响已有文档。</span><span data-lang="en">One user, three devices. To move to a new machine, deactivate the old one to free a slot; switching devices never affects your documents.</span></p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span data-lang="zh">买断之后还会收费吗？</span><span data-lang="en">Are there any recurring charges after purchase?</span><span class="ic" data-icon="plus" data-size="18"></span></button>
+        <div class="faq-a">
+          <p><span data-lang="zh">不会。$14.99 一次性买断，含商业使用，终身免费升级（含跨大版本）。30 天内可无理由全额退款。</span><span data-lang="en">No. $14.99 once, commercial use included, with free lifetime upgrades including major versions. Full refund within 30 days, no questions asked.</span></p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span data-lang="zh">它和 MarkdownPad / MarkdownPad Pro 是什么关系？</span><span data-lang="en">How does it relate to MarkdownPad or MarkdownPad Pro?</span><span class="ic" data-icon="plus" data-size="18"></span></button>
+        <div class="faq-a">
+          <p><span data-lang="zh">没有任何关系。MarkdownPad.Pro 是独立产品，与 MarkdownPad 及其付费版 MarkdownPad Pro 无任何关联。MarkdownPad.Pro 是唯一官网。</span><span data-lang="en">None. MarkdownPad.Pro is an independent product, not affiliated with MarkdownPad or its paid edition MarkdownPad Pro. MarkdownPad.Pro is the only official website.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 收尾 CTA ============ -->
+<section class="section-tight">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2><span data-lang="zh">下一份 Markdown，转成图片、PDF 或 HTML 再发出去</span><span data-lang="en">Convert the next Markdown to image, PDF or HTML before you send it</span></h2>
+      <p><span data-lang="zh">下载即用，15 天全功能试用，不需要注册账号，也不需要绑定支付方式。</span><span data-lang="en">Download and go. 15 days of full features, no account, no payment method.</span></p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="download.html"><span data-icon="download" data-size="17"></span><span data-lang="zh">免费下载</span><span data-lang="en">Free download</span></a>
+        <a class="btn btn-lg" href="features.html"><span data-lang="zh">了解全部功能</span><span data-lang="en">Explore all features</span></a>
+      </div>
+      <div class="hero-note">
+        <span><span data-icon="check" data-size="14" data-sw="2.4"></span>Windows</span>
+        <span><span data-icon="check" data-size="14" data-sw="2.4"></span>macOS</span>
+        <span><span data-icon="check" data-size="14" data-sw="2.4"></span>Linux</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark">M</span>
+          <span class="brand-name">MarkdownPad<em>.Pro</em></span>
+        </div>
+        <p><span data-lang="zh">跨平台桌面 Markdown 工具，核心是 Markdown 转图片、转 PDF、转 HTML；同时支持 Markdown 与 HTML 语法。预览与导出共用同一条渲染管线，所见即所得。</span><span data-lang="en">A cross-platform desktop Markdown tool built around converting Markdown to image, PDF and HTML — with support for both Markdown and HTML syntax. Preview and export share a single rendering pipeline.</span></p>
+      </div>
+      <div>
+        <h5><span data-lang="zh">产品</span><span data-lang="en">Product</span></h5>
+        <ul>
+          <li><a href="features.html"><span data-lang="zh">功能</span><span data-lang="en">Features</span></a></li>
+          <li><a href="download.html"><span data-lang="zh">下载</span><span data-lang="en">Download</span></a></li>
+          <li><a href="#pricing"><span data-lang="zh">授权</span><span data-lang="en">Pricing</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h5><span data-lang="zh">能力</span><span data-lang="en">Capabilities</span></h5>
+        <ul>
+          <li><a href="#export-demo"><span data-lang="zh">HTML 导出</span><span data-lang="en">HTML export</span></a></li>
+          <li><a href="#export-demo"><span data-lang="zh">导出前校验</span><span data-lang="en">Pre-export checks</span></a></li>
+          <li><a href="#themes"><span data-lang="zh">主题风格</span><span data-lang="en">Themes</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h5><span data-lang="zh">语言</span><span data-lang="en">Language</span></h5>
+        <ul>
+          <li><a href="#" data-setlang="zh">简体中文</a></li>
+          <li><a href="#" data-setlang="en">English</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="disc">
+        <span data-lang="zh">本产品为独立产品，与 MarkdownPad 及其付费版 MarkdownPad Pro 无任何关联。MarkdownPad.Pro 是唯一官网。</span>
+        <span data-lang="en">This is an independent product, not affiliated with MarkdownPad or its paid edition MarkdownPad Pro. MarkdownPad.Pro is the only official website.</span>
+      </div>
+      <div>© 2026 MarkdownPad.Pro</div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/md.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  document.querySelectorAll('[data-setlang]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); window.MDP.applyLang(this.dataset.setlang, true); });
+  });
+</script>
+</body>
+</html>
